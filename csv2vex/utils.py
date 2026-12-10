@@ -128,9 +128,6 @@ def read_file(data_file:str) -> tuple[int, pd.DataFrame]:
         data = data.replace(np.nan, None)
     elif ext in ['.xls', '.xlsx']:
         data = pd.read_excel(filepath, dtype=str)
-        print("check bounds")
-        print(len(data))
-        print(len(data.columns)) 
         if (len(data) > 3):
             cell_value = data.iat[3, 0]
             if cell_value == "Subsystem":
