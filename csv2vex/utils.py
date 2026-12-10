@@ -128,11 +128,12 @@ def read_file(data_file:str) -> tuple[int, pd.DataFrame]:
         data = data.replace(np.nan, None)
     elif ext in ['.xls', '.xlsx']:
         data = pd.read_excel(filepath, dtype=str)
-        cell_value = data.iat[3, 0]
-        if cell_value == "Subsystem":
-            data.columns = data.iloc[3]
-            data = data.drop([0,1,2,3])
-            data = data.reset_index(drop=True)
+        if (len(data) > 3):
+            cell_value = data.iat[3, 0]
+            if cell_value == "Subsystem":
+                data.columns = data.iloc[3]
+                data = data.drop([0,1,2,3])
+                data = data.reset_index(drop=True)
         data = data.replace(np.nan, None)
         data = data.fillna("")
     else:
