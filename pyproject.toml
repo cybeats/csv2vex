@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "csv2vex"
-version = "1.2.0"
+version = "1.2.1"
 description = "CLI to convert csv to cyclonedx VEX documents"
 authors = ["Richard Estwick <restwick@cybeats.com>", "Cybeats Technologies <cs@cybeats.com"]
 readme = "README.md"
